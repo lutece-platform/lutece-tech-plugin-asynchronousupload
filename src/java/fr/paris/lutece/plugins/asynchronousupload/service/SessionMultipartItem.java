@@ -119,7 +119,7 @@ public class SessionMultipartItem implements MultipartItem, Serializable
             }
             catch( RuntimeException e )
             {
-                LOGGER.error( "Uploaded file {} kept in the session: it could not be stored", _strName, e );
+                LOGGER.error( "An uploaded file is kept in the session: it could not be stored", e );
             }
         }
     }

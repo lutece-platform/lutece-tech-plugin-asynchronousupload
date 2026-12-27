@@ -118,7 +118,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
                     }
                     else
                     {
-                        LOGGER.error( "AbstractAsynchronousUploadHandler.process : -Chunk files with  multiple file selected do not deal" );
+                        LOGGER.debug( "AbstractAsynchronousUploadHandler.process : -Chunk files with  multiple file selected do not deal" );
                         map.put( KEY_FORM_ERROR, "Chunk files with  multiple file selected do not deal" );
                     }
                 }

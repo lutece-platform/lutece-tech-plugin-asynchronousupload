@@ -194,7 +194,7 @@ public class AsynchronousUploadHandler extends AbstractAsynchronousUploadHandler
             }
             catch ( IOException e )
             {
-                LOGGER.error( "Unable to delete uploaded file " + fileItem.getName( ), e );
+                LOGGER.error( "Unable to delete an uploaded file", e );
             }
         }
     }

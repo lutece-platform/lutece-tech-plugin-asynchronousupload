@@ -348,7 +348,8 @@ public class AsynchronousUploadApp extends MVCApplication
         }
         catch( IOException e )
         {
-            LOGGER.error( e );
+            // most often the visitor has left the page
+            LOGGER.debug( "An uploaded file was not sent back to the end: {}", e.getClass( ).getName( ) );
         }
     }
 
