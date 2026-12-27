@@ -40,7 +40,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.spi.CDI;
 import jakarta.inject.Named;
@@ -58,6 +59,7 @@ import fr.paris.lutece.util.filesystem.UploadUtil;
 @Named( "asynchronous-upload.asynchronousUploadHandler" )
 public class AsynchronousUploadHandler extends AbstractAsynchronousUploadHandler
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
 
     private static final String HANDLER_NAME = "asynchronousUploadHandler";
 
@@ -192,7 +194,7 @@ public class AsynchronousUploadHandler extends AbstractAsynchronousUploadHandler
             }
             catch ( IOException e )
             {
-                AppLogService.error( "Unable to delete uploaded file " + fileItem.getName( ), e );
+                LOGGER.error( "Unable to delete uploaded file " + fileItem.getName( ), e );
             }
         }
     }

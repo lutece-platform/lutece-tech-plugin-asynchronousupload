@@ -58,7 +58,8 @@ import fr.paris.lutece.plugins.asynchronousupload.service.IAsyncUploadHandler;
 import fr.paris.lutece.plugins.asynchronousupload.service.UploadCacheService;
 import fr.paris.lutece.portal.service.upload.MultipartItem;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPathService;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
 import fr.paris.lutece.portal.util.mvc.xpage.MVCApplication;
@@ -71,6 +72,7 @@ import fr.paris.lutece.util.html.HtmlTemplate;
 @Named
 public class AsynchronousUploadApp extends MVCApplication
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final long serialVersionUID = -2287035947644920508L;
 
     // Marks
@@ -150,7 +152,7 @@ public class AsynchronousUploadApp extends MVCApplication
         IAsyncUploadHandler handler = getHandler( strHandlerName );
         if ( handler == null )
         {
-            AppLogService.debug( "No asynchronous upload handler named {}", strHandlerName );
+            LOGGER.debug( "No asynchronous upload handler named {}", strHandlerName );
             return StringUtils.EMPTY;
         }
 
@@ -346,7 +348,7 @@ public class AsynchronousUploadApp extends MVCApplication
         }
         catch( IOException e )
         {
-            AppLogService.error( e );
+            LOGGER.error( e );
         }
     }
 

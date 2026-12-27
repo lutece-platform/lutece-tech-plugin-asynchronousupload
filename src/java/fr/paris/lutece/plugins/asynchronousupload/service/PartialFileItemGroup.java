@@ -45,7 +45,8 @@ import org.apache.commons.io.FilenameUtils;
 import org.apache.commons.io.IOUtils;
 
 import fr.paris.lutece.portal.service.upload.MultipartItem;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.util.filesystem.UploadUtil;
 
 /**
@@ -53,6 +54,7 @@ import fr.paris.lutece.util.filesystem.UploadUtil;
  */
 public class PartialFileItemGroup implements MultipartItem
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     private static final long serialVersionUID = 8696893066570050604L;
     private List<MultipartItem> _items;
     private SequenceInputStream _sequenceInputStream;
@@ -79,7 +81,7 @@ public class PartialFileItemGroup implements MultipartItem
         }
         catch( IOException e )
         {
-            AppLogService.error( "error creating Partial File item sequence inputstream", e );
+            LOGGER.error( "error creating Partial File item sequence inputstream", e );
         }
         _sequenceInputStream = new SequenceInputStream( Collections.enumeration( vOut ) );
 
@@ -111,7 +113,7 @@ public class PartialFileItemGroup implements MultipartItem
         }
         catch( IOException e )
         {
-            AppLogService.error( "error getting Partial File item  inputstream", e );
+            LOGGER.error( "error getting Partial File item  inputstream", e );
 
         }
         return bReturn;

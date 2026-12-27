@@ -62,7 +62,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import fr.paris.lutece.plugins.asynchronousupload.util.JSONUtils;
 import fr.paris.lutece.portal.service.upload.MultipartItem;
 import fr.paris.lutece.portal.service.util.AppException;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.web.upload.MultipartHttpServletRequest;
 
 /**
@@ -70,6 +71,7 @@ import fr.paris.lutece.portal.web.upload.MultipartHttpServletRequest;
  */
 public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadHandler
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     protected static final String PARAM_CUSTOM_SESSION_ID = "CUSTOM_SESSION";
     private static final String PARAMETER_FIELD_NAME = "fieldname";
     private static final String PARAMETER_FIELD_INDEX = "field_index";
@@ -116,7 +118,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
                     }
                     else
                     {
-                        AppLogService.error( "AbstractAsynchronousUploadHandler.process : -Chunk files with  multiple file selected do not deal" );
+                        LOGGER.error( "AbstractAsynchronousUploadHandler.process : -Chunk files with  multiple file selected do not deal" );
                         map.put( KEY_FORM_ERROR, "Chunk files with  multiple file selected do not deal" );
                     }
                 }
@@ -404,7 +406,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
     @Override
     public List<MultipartItem> getListPartialUploadedFiles( String strFieldName, HttpSession session )
     {
-        AppLogService.error( "the Upload Handler do not manage partial content files " );
+        LOGGER.error( "the Upload Handler do not manage partial content files " );
         return new ArrayList<>( );
     }
 
@@ -414,7 +416,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
     @Override
     public void addFileItemToPartialUploadedFilesList( MultipartItem fileItem, String strFieldName, HttpServletRequest request )
     {
-        AppLogService.error( "the Upload Handler do not manage partial content files " );
+        LOGGER.error( "the Upload Handler do not manage partial content files " );
     }
 
     /**
@@ -498,7 +500,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
             }
             catch( IOException e )
             {
-            	AppLogService.error( e.getMessage( ), e );
+            	LOGGER.error( e.getMessage( ), e );
             }
             
         }
