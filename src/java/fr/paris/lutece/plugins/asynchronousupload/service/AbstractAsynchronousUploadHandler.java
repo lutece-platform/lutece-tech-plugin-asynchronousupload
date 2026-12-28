@@ -62,6 +62,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import fr.paris.lutece.plugins.asynchronousupload.util.JSONUtils;
 import fr.paris.lutece.portal.service.upload.MultipartItem;
 import fr.paris.lutece.portal.service.util.AppException;
+import fr.paris.lutece.portal.service.util.RepeatedErrorLog;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.web.upload.MultipartHttpServletRequest;
@@ -72,6 +73,7 @@ import fr.paris.lutece.portal.web.upload.MultipartHttpServletRequest;
 public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadHandler
 {
     private static final Logger LOGGER = LogManager.getLogger( );
+    private static final RepeatedErrorLog PARTIAL_ERRORS = new RepeatedErrorLog( LOGGER );
     protected static final String PARAM_CUSTOM_SESSION_ID = "CUSTOM_SESSION";
     private static final String PARAMETER_FIELD_NAME = "fieldname";
     private static final String PARAMETER_FIELD_INDEX = "field_index";
@@ -406,7 +408,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
     @Override
     public List<MultipartItem> getListPartialUploadedFiles( String strFieldName, HttpSession session )
     {
-        LOGGER.error( "the Upload Handler do not manage partial content files " );
+        PARTIAL_ERRORS.warnWithoutException( getClass( ).getName( ), "The upload handler " + getClass( ).getName( ) + " does not manage the files sent in parts", new UnsupportedOperationException( ) );
         return new ArrayList<>( );
     }
 
@@ -416,7 +418,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
     @Override
     public void addFileItemToPartialUploadedFilesList( MultipartItem fileItem, String strFieldName, HttpServletRequest request )
     {
-        LOGGER.error( "the Upload Handler do not manage partial content files " );
+        PARTIAL_ERRORS.warnWithoutException( getClass( ).getName( ), "The upload handler " + getClass( ).getName( ) + " does not manage the files sent in parts", new UnsupportedOperationException( ) );
     }
 
     /**
@@ -500,7 +502,7 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
             }
             catch( IOException e )
             {
-            	LOGGER.error( e.getMessage( ), e );
+            	LOGGER.error( "Unable to delete an uploaded file", e );
             }
             
         }
