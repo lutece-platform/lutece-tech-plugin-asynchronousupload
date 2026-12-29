@@ -97,7 +97,8 @@ public abstract class AbstractAsynchronousUploadHandler implements IAsyncUploadH
 
         if ( StringUtils.isBlank( strFieldName ) )
         {
-            throw new AppException( "id entry is not provided for the current file upload" );
+            // a request without the name of the field: the core writes the failed request, once
+            throw new AppException( "id entry is not provided for the current file upload", null, false );
         }
 
         if ( CollectionUtils.isNotEmpty( listFileItemsToUpload ) )
