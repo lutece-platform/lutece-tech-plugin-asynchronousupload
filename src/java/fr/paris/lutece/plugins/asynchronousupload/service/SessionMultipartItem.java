@@ -118,7 +118,6 @@ public class SessionMultipartItem implements MultipartItem, Serializable
             try
             {
                 _strStoredId = store.store( item.get( ) );
-                STORE_ERRORS.end( "store" );
             }
             catch( RuntimeException e )
             {
