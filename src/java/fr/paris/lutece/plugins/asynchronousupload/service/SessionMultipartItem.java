@@ -33,6 +33,7 @@
  */
 package fr.paris.lutece.plugins.asynchronousupload.service;
 
+import fr.paris.lutece.portal.service.util.RepeatedErrorLog;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -58,6 +59,7 @@ import jakarta.enterprise.inject.spi.CDI;
 public class SessionMultipartItem implements MultipartItem, Serializable
 {
     private static final Logger LOGGER = LogManager.getLogger( );
+    private static final RepeatedErrorLog STORE_ERRORS = new RepeatedErrorLog( LOGGER );
     private static final long serialVersionUID = 1L;
 
     private static final IUploadedFileStore NO_STORE = new IUploadedFileStore( )
@@ -116,10 +118,11 @@ public class SessionMultipartItem implements MultipartItem, Serializable
             try
             {
                 _strStoredId = store.store( item.get( ) );
+                STORE_ERRORS.end( "store" );
             }
             catch( RuntimeException e )
             {
-                LOGGER.error( "An uploaded file is kept in the session: it could not be stored", e );
+                STORE_ERRORS.error( "store", "An uploaded file is kept in the session: it could not be stored", e );
             }
         }
     }
@@ -244,7 +247,7 @@ public class SessionMultipartItem implements MultipartItem, Serializable
             if ( content == null )
             {
                 // Never an empty file in place of the uploaded one
-                throw new UncheckedIOException( new IOException( "The uploaded file " + _strName + " is no longer available" ) );
+                throw new UncheckedIOException( new IOException( "An uploaded file of " + _lSize + " byte(s) is no longer available" ) );
             }
             return content;
         }
